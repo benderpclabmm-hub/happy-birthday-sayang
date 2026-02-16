@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday ❤️</title>
+
+<style>
+:root{
+  --gold:#f5c16c;
+  --pink:#ff6b81;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  min-height:100vh;
+  background:radial-gradient(circle at top,#2a1538,#0e0614);
+  font-family:'Segoe UI',sans-serif;
+  color:white;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+  transition:transform 3s ease;
+}
+
+body.zoomed{
+  transform:scale(1.05);
+}
+
+/* SHAKE */
+@keyframes shake{
+  0%{transform:translate(0,0)}
+  25%{transform:translate(-5px,5px)}
+  50%{transform:translate(5px,-5px)}
+  75%{transform:translate(-5px,-5px)}
+  100%{transform:translate(0,0)}
+}
+.shake{animation:shake .4s ease}
+
+/* FLASH */
+.flash{
+  position:fixed;
+  inset:0;
+  background:white;
+  opacity:0;
+  pointer-events:none;
+  z-index:2000;
+}
+.flash.active{animation:flashAnim .3s ease}
+@keyframes flashAnim{
+  0%{opacity:0}
+  50%{opacity:.9}
+  100%{opacity:0}
+}
+
+/* CARD */
+.card{
+  width:100%;
+  max-width:420px;
+  background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02));
+  border-radius:26px;
+  padding:32px 24px;
+  text-align:center;
+  backdrop-filter:blur(14px);
+  box-shadow:0 25px 60px rgba(0,0,0,.6);
+}
+
+h1{
+  font-size:2.3em;
+  background:linear-gradient(90deg,#fff,var(--gold));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.name{
+  color:var(--pink);
+  margin:10px 0 18px;
+  font-weight:600;
+}
+
+button{
+  margin-top:22px;
+  padding:14px 32px;
+  border:none;
+  border-radius:30px;
+  background:linear-gradient(135deg,var(--pink),#ff9aa9);
+  color:white;
+  font-size:1em;
+  cursor:pointer;
+}
+
+/* CANDLE */
+.candle{margin:18px auto;width:60px;}
+.flame{
+  width:16px;height:24px;
+  background:radial-gradient(circle,#ffd700,#ff8c00);
+  margin:auto;
+  border-radius:50%;
+  animation:flicker .3s infinite alternate;
+}
+@keyframes flicker{
+  from{transform:scale(1)}
+  to{transform:scale(.85)}
+}
+.wax{
+  width:22px;height:40px;
+  background:#fff;
+  margin:auto;
+  border-radius:6px;
+}
+
+/* ROCKET */
+.rocket{
+  position:fixed;
+  width:4px;
+  height:20px;
+  background:white;
+  bottom:0;
+  left:50%;
+  animation:rocketUp 1s ease-out forwards;
+}
+@keyframes rocketUp{
+  from{transform:translate(-50%,0);}
+  to{transform:translate(-50%,-80vh);}
+}
+
+/* PARTICLE SPARK (percikan api) */
+/* SPARK PARTICLE */
+.particle{
+  position:fixed;
+  width:3px;
+  height:18px;
+  border-radius:2px;
+  pointer-events:none;
+  transform-origin:center bottom;
+  animation:sparkExplode 1.2s ease-out forwards,
+             sparkFall 1.2s ease-in forwards;
+}
+
+@keyframes sparkExplode{
+  0%{
+    transform:translate(0,0) rotate(var(--angle)) scaleY(1);
+    opacity:1;
+  }
+  70%{
+    transform:
+      translate(
+        calc(cos(var(--angle)) * var(--distance)),
+        calc(sin(var(--angle)) * var(--distance))
+      )
+      rotate(var(--angle))
+      scaleY(.5);
+    opacity:1;
+  }
+  100%{
+    opacity:0;
+  }
+}
+
+@keyframes sparkFall{
+  70%{transform:translateY(0);}
+  100%{transform:translateY(60px); opacity:0;}
+}
+
+/* GLOW CENTER */
+.glow{
+  position:fixed;
+  width:120px;
+  height:120px;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(255,255,255,0.9), transparent 70%);
+  pointer-events:none;
+  animation:glowFade 1s ease-out forwards;
+}
+
+@keyframes glowFade{
+  0%{opacity:1; transform:scale(.5);}
+  100%{opacity:0; transform:scale(1.5);}
+}
+
+/* SMOKE */
+.smoke{
+  position:fixed;
+  width:80px;
+  height:80px;
+  background:radial-gradient(circle, rgba(200,200,200,0.4), transparent 70%);
+  border-radius:50%;
+  pointer-events:none;
+  animation:smokeRise 2s ease-out forwards;
+}
+
+@keyframes smokeRise{
+  0%{opacity:.6; transform:translateY(0) scale(.8);}
+  100%{opacity:0; transform:translateY(-80px) scale(1.4);}
+}
+
+/* HEART CONFETTI */
+.heart{
+  position:fixed;
+  width:14px;
+  height:14px;
+  background:var(--pink);
+  transform:rotate(45deg);
+  top:-20px;
+  animation:fall linear forwards;
+}
+.heart::before,
+.heart::after{
+  content:'';
+  position:absolute;
+  width:14px;
+  height:14px;
+  background:var(--pink);
+  border-radius:50%;
+}
+.heart::before{top:-7px;left:0;}
+.heart::after{left:-7px;top:0;}
+
+@keyframes fall{
+  to{transform:translateY(110vh) rotate(720deg);}
+}
+
+/* NEON TEXT */
+.birthday-text{
+  position:fixed;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:3em;
+  font-weight:bold;
+  text-align:center;
+  z-index:1500;
+  color:#ff9aff;
+  text-shadow:
+    0 0 5px #ff4dff,
+    0 0 15px #ff4dff,
+    0 0 30px #ff00ff,
+    0 0 60px #ff00ff;
+  animation:fadeIn 1s ease forwards;
+}
+@keyframes fadeIn{
+  from{opacity:0;transform:scale(.6);}
+  to{opacity:1;transform:scale(1);}
+}
+
+/* SLIDER */
+#slider{display:none;text-align:center;}
+.slide-container{position:relative;height:260px;margin-top:20px;}
+.slide{
+  position:absolute;
+  inset:0;
+  opacity:0;
+  transition:opacity 1s;
+}
+.slide img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:18px;
+}
+.slide.active{opacity:1;}
+
+/* POPUP SMOOTH */
+.popup{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  opacity:0;
+  pointer-events:none;
+  backdrop-filter:blur(0px);
+  transition:all .8s ease;
+  z-index:3000;
+}
+.popup.show{
+  opacity:1;
+  pointer-events:auto;
+  background:rgba(0,0,0,.65);
+  backdrop-filter:blur(6px);
+}
+
+.popup-box{
+  width:90%;
+  max-width:340px;
+  background:linear-gradient(180deg,#2a1538,#14081f);
+  padding:28px 22px;
+  border-radius:24px;
+  text-align:center;
+  transform:translateY(40px) scale(.9);
+  opacity:0;
+  transition:all .8s ease;
+}
+.popup.show .popup-box{
+  transform:translateY(0) scale(1);
+  opacity:1;
+}
+
+/* TYPEWRITER */
+.typewriter::after{
+  content:"|";
+  animation:blink .8s infinite;
+}
+@keyframes blink{
+  0%,100%{opacity:1;}
+  50%{opacity:0;}
+}
+/* MUSIC PLAYER STYLE */
+.music-player{
+  margin-top:10px;
+  padding:12px 16px;
+  background:rgba(255,255,255,0.05);
+  border-radius:16px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  backdrop-filter:blur(6px);
+}
+
+.song-info{
+  text-align:left;
+}
+
+.song-title{
+  font-weight:bold;
+  font-size:0.95em;
+}
+
+.artist-name{
+  font-size:0.8em;
+  opacity:0.7;
+}
+
+/* Music bars */
+.music-bars{
+  display:flex;
+  align-items:flex-end;
+  gap:4px;
+  height:20px;
+}
+
+.music-bars span{
+  width:4px;
+  background:linear-gradient(to top, var(--pink), var(--gold));
+  border-radius:2px;
+  animation:barAnim 1s infinite ease-in-out;
+  animation-play-state: paused; /* default berhenti */
+}
+
+.music-bars.playing span{
+  animation-play-state: running;
+}
+
+.music-bars span:nth-child(1){animation-delay:0s;}
+.music-bars span:nth-child(2){animation-delay:.2s;}
+.music-bars span:nth-child(3){animation-delay:.4s;}
+.music-bars span:nth-child(4){animation-delay:.3s;}
+.music-bars span:nth-child(5){animation-delay:.1s;}
+
+@keyframes barAnim{
+  0%,100%{height:6px;}
+  50%{height:20px;}
+}
+
+.controls{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.play-btn{
+  background:transparent;   /* hilangkan background */
+  border:none;
+  cursor:pointer;
+  color:white;
+  font-size:18px;
+  padding:0;
+  transition:transform .2s ease, opacity .2s ease;
+}
+
+.play-btn:hover{
+  transform:scale(1.2);
+  opacity:0.8;
+}
+
+
+</style>
+</head>
+
+<body>
+
+<div class="flash" id="flash"></div>
+
+<audio id="music" loop>
+  <source src="perfect.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="boomSound">
+  <source src="boom.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card" id="mainCard">
+
+  <div id="birthdayContent" style="display:none;">
+
+    <h1>Happy Birthday Sayangkuuu 🎂</h1>
+    <div class="name">Untuk Kamu, Sayangku yang aku cintai ❤️</div>
+    <p>
+      Sayangg Happy Birthday yang ke 22 ya sayangkuu cintaa aku harap kamu suka dengan apa yang aku buat ini sayang, panjang umur sehat selalu ya cintaku
+      😊 17 Februari 2026.
+    </p>
+
+  </div>
+
+  <!-- lilin tetap di luar birthdayContent -->
+  <div class="candle" id="candle">
+    <div class="flame" id="flame"></div>
+    <div class="wax"></div>
+  </div>
+
+  <small>Tiup lilinnya ya cayang acuu🕯️😊</small>
+
+  <button id="goToSlider" style="display:none;">
+    Lihat Kesini Ya Sayangku 💕
+  </button>
+  
+</div>
+
+<div class="card" id="slider">
+  <h2>Kenangan Kita (Fotonya Bisa Geser Sendiri ya sayangg)😊📸</h2>
+
+  <div class="music-player">
+
+  <div class="song-info">
+    <div class="song-title">Perfect</div>
+    <div class="artist-name">Ed Sheeran</div>
+  </div>
+
+  <div class="controls">
+    <button id="playPauseBtn" class="play-btn">⏸</button>
+  </div>
+
+  <div class="music-bars">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+</div>
+
+  <div class="slide-container">
+    <div class="slide active"><img src="foto1.jpeg"></div>
+    <div class="slide"><img src="foto2.jpeg"></div>
+    <div class="slide"><img src="foto3.jpeg"></div>
+    <div class="slide"><img src="foto4.jpeg"></div>
+    <div class="slide"><img src="foto5.jpeg"></div>
+    <div class="slide"><img src="foto6.jpeg"></div>
+    <div class="slide"><img src="foto7.jpeg"></div>
+    <div class="slide"><img src="foto8.jpeg"></div>
+    <div class="slide"><img src="foto9.jpeg"></div>
+    <div class="slide"><img src="foto10.jpeg"></div>
+    <div class="slide"><img src="foto11.jpeg"></div>
+    <div class="slide"><img src="foto12.jpeg"></div>
+    <div class="slide"><img src="foto13.jpeg"></div>
+    <div class="slide"><img src="foto14.jpeg"></div>
+    <div class="slide"><img src="foto15.jpeg"></div>
+    <div class="slide"><img src="foto16.jpeg"></div>
+    <div class="slide"><img src="foto17.jpeg"></div>
+    <div class="slide"><img src="foto18.jpeg"></div>
+    <div class="slide"><img src="foto19.jpeg"></div>
+    <div class="slide"><img src="foto20.jpeg"></div>
+  </div>
+</div>
+
+<div class="popup" id="popup">
+  <div class="popup-box">
+    <h2>Thank You For Being Born 💕</h2>
+    <p id="finalMessage" class="typewriter"></p>
+    <button onclick="closePopup()">Maaci sayangku dah menuntun aku sampai sini semoga kita bisa melewati ini semua 😊</button>
+  </div>
+</div>
+
+<script>
+const candle=document.getElementById("candle");
+const flame=document.getElementById("flame");
+const boom=document.getElementById("boomSound");
+const flash=document.getElementById("flash");
+const goToSlider=document.getElementById("goToSlider");
+const music=document.getElementById("music");
+const slides=document.querySelectorAll(".slide");
+
+let sliderInterval;
+let index=0;
+
+candle.onclick=()=>{
+  flame.style.display="none";
+
+  // tampilkan tulisan setelah lilin ditiup
+
+  launchRocket();
+};
+
+function launchRocket(){
+  const rocket=document.createElement("div");
+  rocket.className="rocket";
+  document.body.appendChild(rocket);
+  setTimeout(()=>{
+    rocket.remove();
+    cinematicExplosion();
+  },1000);
+}
+
+function cinematicExplosion(){
+
+flash.classList.add("active");
+document.body.classList.add("shake");
+boom.play();
+
+// tampilkan teks saat ledakan
+document.getElementById("birthdayContent").style.display="block";
+
+setTimeout(()=>document.body.classList.remove("shake"),400);
+
+explodeParticles();
+dropHearts();
+
+// tampilkan tulisan neon
+setTimeout(()=>{
+  showNeonText();
+},300);
+
+// ⬇⬇ INI BAGIAN PENTING ⬇⬇
+// tombol muncul setelah semua efek selesai
+setTimeout(()=>{
+  goToSlider.style.display="inline-block";
+},3000);
+}
+
+function explodeParticles(){
+
+// ledakan muncul di beberapa titik
+for(let burst=0; burst<3; burst++){
+
+  const centerX = 30 + Math.random()*40; // posisi random horizontal
+  const centerY = 20 + Math.random()*30; // posisi random vertical
+
+  // glow tengah
+  const glow=document.createElement("div");
+  glow.className="glow";
+  glow.style.left=centerX+"vw";
+  glow.style.top=centerY+"vh";
+  document.body.appendChild(glow);
+  setTimeout(()=>glow.remove(),1000);
+
+  // asap
+  const smoke=document.createElement("div");
+  smoke.className="smoke";
+  smoke.style.left=centerX+"vw";
+  smoke.style.top=centerY+"vh";
+  document.body.appendChild(smoke);
+  setTimeout(()=>smoke.remove(),2000);
+
+  // multi layer explosion (2 layer)
+  for(let layer=0; layer<2; layer++){
+
+    for(let i=0;i<80;i++){
+
+      const spark=document.createElement("div");
+      spark.className="particle";
+
+      const angle=Math.random()*360;
+      const distance=(layer===0?120:220)+Math.random()*100;
+
+      const colors=["#ff4d6d","#ffd700","#00f5ff","#ff8c00","#ff69b4","#ffffff"];
+      spark.style.background=
+        `linear-gradient(to bottom, ${colors[Math.floor(Math.random()*colors.length)]}, transparent)`;
+
+      spark.style.left=centerX+"vw";
+      spark.style.top=centerY+"vh";
+
+      spark.style.setProperty("--angle", angle+"deg");
+      spark.style.setProperty("--distance", distance+"px");
+
+      document.body.appendChild(spark);
+
+      setTimeout(()=>spark.remove(),1500);
+    }
+  }
+}
+}
+
+function dropHearts(){
+  for(let i=0;i<80;i++){
+    const h=document.createElement("div");
+    h.className="heart";
+    h.style.left=Math.random()*100+"vw";
+    h.style.animationDuration=(Math.random()*3+3)+"s";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+  }
+}
+
+function showNeonText(){
+  const text=document.createElement("div");
+  text.className="birthday-text";
+  text.innerHTML="🎉 HAPPY BIRTHDAY SAYANGKU!! 🎂";
+  document.body.appendChild(text);
+  setTimeout(()=>text.remove(),2000);
+}
+
+goToSlider.onclick=()=>{
+
+// pindah ke slider
+document.getElementById("mainCard").style.display="none";
+document.getElementById("slider").style.display="block";
+
+// reset music
+music.pause();
+music.currentTime = 0;   // mulai dari awal
+music.volume = 1;        // pastikan volume full
+
+// play music
+music.play().catch(()=>{});
+
+musicBars.classList.add("playing");
+playPauseBtn.classList.remove("paused");
+playPauseBtn.innerHTML = "⏸";
+
+startSlider();
+};
+
+function startSlider(){
+  sliderInterval=setInterval(()=>{
+    slides[index].classList.remove("active");
+    index=(index+1)%slides.length;
+    slides[index].classList.add("active");
+  },3000);
+
+  setTimeout(()=>{
+    showPopup();
+  },30000);
+}
+
+function showPopup(){
+
+  document.body.classList.add("zoomed");
+
+  const popup=document.getElementById("popup");
+  popup.classList.add("show");
+
+  const message=document.getElementById("finalMessage");
+  const text=`Terima kasih sudah lahir ke dunia ini.  
+Terima kasih sudah menjadi kamu.  
+Dan terima kasih…  
+sudah hadir di hidup aku sayanggkuuu cintakuu manisskuuuuu
+dan semoga panjang umur dan sehat selau ya sayangkuu cintaaaa
+dan semua harapan dan doa ayang di tahun ini semoga dikabulkan, AMINNNN❤️`;
+
+  let i=0;
+  message.innerHTML="";
+  function type(){
+    if(i<text.length){
+      message.innerHTML+=text.charAt(i);
+      i++;
+      setTimeout(type,35);
+    }
+  }
+  type();
+}
+
+function fadeOutMusic(){
+  let fade=setInterval(()=>{
+    if(music.volume>0.05){
+      music.volume-=0.05;
+    }else{
+      music.volume=0;
+      music.pause();
+      clearInterval(fade);
+    }
+  },200);
+}
+
+function closePopup(){
+  document.getElementById("popup").classList.remove("show");
+}
+
+const playPauseBtn = document.getElementById("playPauseBtn");
+const musicBars = document.querySelector(".music-bars");
+
+playPauseBtn.addEventListener("click", ()=>{
+
+  if(music.paused){
+    music.play();
+    playPauseBtn.innerHTML = "⏸";
+    playPauseBtn.classList.remove("paused");
+    musicBars.classList.add("playing");
+  }else{
+    music.pause();
+    playPauseBtn.innerHTML = "▶";
+    playPauseBtn.classList.add("paused");
+    musicBars.classList.remove("playing");
+  }
+
+});
+
+</script>
+
+</body>
+</html>
